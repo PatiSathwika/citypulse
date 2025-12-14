@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CityPulse</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-gray-100 backdrop-blur-sm fixed w-full top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.location.href='index.html'">
+                    <div class="w-12 h-12 bg-blue-600 rounded-xl flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-800">CityPulse</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="admin-dashboard.html" class="text-blue-600 font-medium">Admin Dashboard</a>
+                    <button onclick="logout()" class="px-6 py-2.5 bg-red-500 text-white rounded-lg hover:bg-red-600 transition font-medium">
+                        Logout
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="admin-dashboard.html" class="block px-4 py-2 rounded-lg bg-blue-50 text-blue-600 font-medium">Admin Dashboard</a>
+                <button onclick="logout()" class="w-full px-4 py-2 bg-red-500 text-white rounded-lg font-medium">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="pt-28 pb-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- Page Title -->
+            <h1 class="text-4xl font-bold mb-8 text-gray-900">Admin Dashboard</h1>
+
+            <!-- Statistics Cards -->
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <!-- Total Complaints Card -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Total Complaints</p>
+                            <p class="text-3xl font-bold text-gray-900 mt-1">3</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pending Complaints Card -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Pending</p>
+                            <p class="text-3xl font-bold text-yellow-600 mt-1">1</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resolved Complaints Card -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm font-medium">Resolved</p>
+                            <p class="text-3xl font-bold text-green-600 mt-1">1</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complaints Table -->
+            <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                <div class="p-6 border-b">
+                    <h2 class="text-2xl font-bold text-gray-900">All Complaints</h2>
+                </div>
+                
+                <!-- Desktop Table View -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">ID</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Type</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Location</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Status</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-600 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <!-- Row 1 -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 text-sm text-gray-900">#1</td>
+                                <td class="px-6 py-4">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="text-2xl">🕳️</span>
+                                        <span class="font-medium text-gray-900">Pothole</span>
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">MG Road, Sector 5</td>
+                                <td class="px-6 py-4">
+                                    <select id="status1" class="px-3 py-1 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+                                        <option value="pending" selected>Pending</option>
+                                        <option value="in-progress">In Progress</option>
+                                        <option value="resolved">Resolved</option>
+                                    </select>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button onclick="updateStatus(1)" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition font-medium">
+                                        Update
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Row 2 -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 text-sm text-gray-900">#2</td>
+                                <td class="px-6 py-4">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="text-2xl">🗑️</span>
+                                        <span class="font-medium text-gray-900">Garbage</span>
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Park Street, Block A</td>
+                                <td class="px-6 py-4">
+                                    <select id="status2" class="px-3 py-1 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+                                        <option value="pending">Pending</option>
+                                        <option value="in-progress" selected>In Progress</option>
+                                        <option value="resolved">Resolved</option>
+                                    </select>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button onclick="updateStatus(2)" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition font-medium">
+                                        Update
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- Row 3 -->
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 text-sm text-gray-900">#3</td>
+                                <td class="px-6 py-4">
+                                    <span class="flex items-center space-x-2">
+                                        <span class="text-2xl">💡</span>
+                                        <span class="font-medium text-gray-900">Streetlight</span>
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-gray-600">Main Avenue</td>
+                                <td class="px-6 py-4">
+                                    <select id="status3" class="px-3 py-1 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200">
+                                        <option value="pending">Pending</option>
+                                        <option value="in-progress">In Progress</option>
+                                        <option value="resolved" selected>Resolved</option>
+                                    </select>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <button onclick="updateStatus(3)" class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700 transition font-medium">
+                                        Update
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Mobile Card View -->
+                <div class="md:hidden p-4 space-y-4">
+                    <!-- Card 1 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-3xl">🕳️</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Pothole</h3>
+                                <p class="text-sm text-gray-600">MG Road, Sector 5</p>
+                            </div>
+                        </div>
+                        <select id="statusMobile1" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm mb-2">
+                            <option value="pending" selected>Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <button onclick="updateStatus(1)" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium">
+                            Update Status
+                        </button>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-3xl">🗑️</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Garbage</h3>
+                                <p class="text-sm text-gray-600">Park Street, Block A</p>
+                            </div>
+                        </div>
+                        <select id="statusMobile2" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm mb-2">
+                            <option value="pending">Pending</option>
+                            <option value="in-progress" selected>In Progress</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                        <button onclick="updateStatus(2)" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium">
+                            Update Status
+                        </button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="text-3xl">💡</span>
+                            <div>
+                                <h3 class="font-bold text-gray-900">Streetlight</h3>
+                                <p class="text-sm text-gray-600">Main Avenue</p>
+                            </div>
+                        </div>
+                        <select id="statusMobile3" class="w-full px-3 py-2 rounded-lg border border-gray-300 text-sm mb-2">
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved" selected>Resolved</option>
+                        </select>
+                        <button onclick="updateStatus(3)" class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium">
+                            Update Status
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Functions -->
+    <script>
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Update complaint status
+        function updateStatus(id) {
+            // Get status from desktop or mobile dropdown
+            let status = document.getElementById('status' + id).value;
+            
+            // If mobile view, check mobile dropdown
+            const mobileStatus = document.getElementById('statusMobile' + id);
+            if (mobileStatus && window.innerWidth < 768) {
+                status = mobileStatus.value;
+            }
+
+            // Get status text for display
+            let statusText = '';
+            if (status === 'pending') statusText = 'Pending';
+            else if (status === 'in-progress') statusText = 'In Progress';
+            else if (status === 'resolved') statusText = 'Resolved';
+
+            // Show success message
+            alert('✅ Status Updated Successfully!\n\nComplaint #' + id + ' status changed to: ' + statusText + '\n\nThe user will be notified of this update.');
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                alert('✅ Logged out successfully!');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+
+</body>
+</html>
